@@ -1,5 +1,5 @@
 EDBYTES MILESTONE 3 — A SMALL TASK LIST
-Student name in supplied ZIP: Nagaraj P K
+Student: Harini M
 Internship: Full Stack Development
 
 FILES
@@ -20,10 +20,10 @@ REQUIRED CHECKS
 - save() stores the task array in localStorage; load() restores it.
 - Tasks are loaded when the page starts.
 
-TEST NOTE
+TEST NOTE — verify in your own browser
 - Ordinary case: add "Review HTML notes"; it should appear and remain after refresh.
 - Boundary case: submit an empty or whitespace-only value; a validation message should appear and no task should be added.
 - Delete check: delete the sample task and refresh to confirm it stays deleted.
 - Learning: localStorage preserves small browser-side data between reloads, but is local to that browser/device.
 
-Run these checks yourself in the browser and adjust the test note to match what you observe.
+Capture your own browser evidence for the ordinary, boundary and refresh checks before submitting to EdBytes.
