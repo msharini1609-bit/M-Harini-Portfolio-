@@ -1,0 +1,13 @@
+"use strict";
+const questions=[
+{text:"Which tag is a heading?",choices:["h1","p","div"],answer:0},
+{text:"Which language styles a page?",choices:["CSS","SQL","C++"],answer:0},
+{text:"How many days in a week?",choices:["5","7","9"],answer:1}
+];
+let index=0,score=0,answered=false;
+const q=document.getElementById("question"),answers=document.getElementById("answers"),feedback=document.getElementById("feedback"),next=document.getElementById("next"),quiz=document.getElementById("quiz"),result=document.getElementById("result");
+function render(){const item=questions[index];q.textContent=item.text;answers.replaceChildren();feedback.textContent="";answered=false;next.disabled=true;next.textContent=index===questions.length-1?"See final score":"Next question";document.getElementById("progress").textContent="QUESTION "+(index+1)+" OF "+questions.length;document.getElementById("answered").textContent=index+" answered";document.getElementById("fill").style.width=(index/questions.length*100)+"%";item.choices.forEach((choice,n)=>{const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=choice;b.addEventListener("click",()=>choose(n));answers.append(b)})}
+function choose(n){if(answered)return;answered=true;const item=questions[index],correct=n===item.answer;if(correct)score++;[...answers.children].forEach((b,i)=>{b.disabled=true;b.classList.add(i===item.answer?"correct":i===n?"incorrect":"muted")});feedback.textContent=correct?"Correct! Well done.":"Not quite. The correct answer is "+item.choices[item.answer]+".";document.getElementById("answered").textContent=(index+1)+" answered";document.getElementById("fill").style.width=((index+1)/questions.length*100)+"%";next.disabled=false}
+next.addEventListener("click",()=>{if(!answered)return;if(index<questions.length-1){index++;render()}else showResult()});
+function showResult(){quiz.hidden=true;result.hidden=false;document.getElementById("score").textContent=score+" / "+questions.length;document.getElementById("result-message").textContent=score===3?"Perfect score — all answers correct!":score===0?"Keep practising. You can try again!":"Good effort. Review the answers and try again!";document.getElementById("progress").textContent="COMPLETED";document.getElementById("answered").textContent=questions.length+" answered";document.getElementById("fill").style.width="100%"}
+document.getElementById("restart").addEventListener("click",()=>{index=0;score=0;quiz.hidden=false;result.hidden=true;render()});render();
